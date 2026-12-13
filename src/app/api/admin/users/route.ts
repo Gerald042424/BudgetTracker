@@ -11,9 +11,7 @@ async function adminFor(request: NextRequest) {
   const client = createClient(url, anon);
   const { data: { user } } = await client.auth.getUser(token);
   if (!user) return null;
-  const roleResponse = await fetch(`${url}/rest/v1/profiles?id=eq.${user.id}&select=role`, { headers: { apikey: anon, Authorization: `Bearer ${token}` }, cache: "no-store" });
-  const profiles = roleResponse.ok ? await roleResponse.json() as { role: string }[] : [];
-  if (profiles[0]?.role !== "admin") return null;
+  if (user.app_metadata?.role !== "admin") return null;
   const admin = createClient(url, service, { auth: { autoRefreshToken: false, persistSession: false } });
   return admin;
 }

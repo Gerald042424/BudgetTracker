@@ -41,3 +41,9 @@ on conflict (id) do nothing;
 -- Run this after creating the admin account through Pondo sign-up.
 update public.profiles set role = 'admin', updated_at = now()
 where email = 'adminpondo@gmail.com';
+
+-- Put the role into the secure JWT app metadata. Sign out and sign in again after running this.
+update auth.users u
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || jsonb_build_object('role', p.role)
+from public.profiles p
+where p.id = u.id and p.role = 'admin';
