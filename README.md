@@ -1,6 +1,6 @@
 # Pondo — Budget Tracker
 
-A responsive Next.js budget tracker built for Vercel. It includes local browser persistence for instant demo use, plus a Supabase-ready client and schema for cloud storage.
+A responsive Next.js budget tracker built for Vercel. It uses Supabase Authentication and row-level security so each account sees only its own budget data.
 
 ## Run locally
 
@@ -21,6 +21,7 @@ Open `http://localhost:3000`.
 
 1. Create a Supabase project and run [`supabase/schema.sql`](./supabase/schema.sql) in its SQL editor.
 2. In Vercel project settings, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from [`.env.example`](./.env.example).
-3. Redeploy the app.
+3. In **Supabase → Authentication → URL Configuration**, set the Site URL to your Vercel deployment URL.
+4. Redeploy the app.
 
-The screen currently uses local browser storage as its demo mode. The shared Supabase client lives in [`src/lib/supabase.ts`](./src/lib/supabase.ts), ready to be connected to authentication and the included tables.
+There is no demo data. A new account starts at zero and all account data is stored privately in Supabase.

@@ -21,6 +21,10 @@ create table if not exists public.budgets (
 alter table public.transactions enable row level security;
 alter table public.budgets enable row level security;
 
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.transactions to authenticated;
+grant select, insert, update, delete on public.budgets to authenticated;
+
 create policy "Users manage their own transactions"
 on public.transactions for all to authenticated
 using ((select auth.uid()) = user_id)
