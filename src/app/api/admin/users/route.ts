@@ -11,9 +11,11 @@ async function adminFor(request: NextRequest) {
   const client = createClient(url, anon);
   const { data: { user } } = await client.auth.getUser(token);
   if (!user) return null;
+  const member = createClient(url, anon, { global: { headers: { Authorization: `Bearer ${token}` } } });
+  const { data: profile, error: profileError } = await member.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  if (profileError || profile?.role !== "admin") return null;
   const admin = createClient(url, service, { auth: { autoRefreshToken: false, persistSession: false } });
-  const { data: profile } = await admin.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  return profile?.role === "admin" ? admin : null;
+  return admin;
 }
 
 export async function GET(request: NextRequest) {
