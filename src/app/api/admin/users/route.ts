@@ -17,6 +17,7 @@ async function adminFor(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
+  if (!url || !anon || !service) return NextResponse.json({ error: "Admin server is not configured. Add SUPABASE_SERVICE_ROLE_KEY in Vercel, then redeploy." }, { status: 503 });
   const admin = await adminFor(request);
   if (!admin) return NextResponse.json({ error: "Not authorized" }, { status: 403 });
   const { data, error } = await admin.from("profiles").select("id,email,first_name,full_name,role,created_at").order("created_at", { ascending: false });
@@ -25,6 +26,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
+  if (!url || !anon || !service) return NextResponse.json({ error: "Admin server is not configured. Add SUPABASE_SERVICE_ROLE_KEY in Vercel, then redeploy." }, { status: 503 });
   const admin = await adminFor(request);
   if (!admin) return NextResponse.json({ error: "Not authorized" }, { status: 403 });
   const { id, first_name, full_name, role } = await request.json();
@@ -36,6 +38,7 @@ export async function PATCH(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  if (!url || !anon || !service) return NextResponse.json({ error: "Admin server is not configured. Add SUPABASE_SERVICE_ROLE_KEY in Vercel, then redeploy." }, { status: 503 });
   const admin = await adminFor(request);
   if (!admin) return NextResponse.json({ error: "Not authorized" }, { status: 403 });
   const { id } = await request.json();
